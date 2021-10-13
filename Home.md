@@ -45,7 +45,12 @@ efficiencies and better performance
 * Consumers
   * SDK
   * KCL (Kinesis client library) - Java but also go, py, ruby, node, .net
-  * Kinesis Connector Library (old, deprecated)
+    * reads what KPL wrote
+    * shard discovery, checkpointing
+    * uses dynamodb for coordination and checkpoints (share multiple shards w/ consumers in a group)
+       * verify your WCU, RCU or on demand, otherwise it will slow it down.
+       * ExpiredIteratorException - increase WCU
+  * Kinesis Connector Library: Java, old, deprecated. writes to s3, ES, DDB, Redshift, replace w/ KFH, Lambda
   * 3rd party - spark, log4j appenders, flume, kafka connect
   * kinesis firehose
   * Lambda 
