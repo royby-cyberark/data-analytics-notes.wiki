@@ -22,8 +22,18 @@
 
 * Producers: 
   * SDK
-  * KPL
+  * KPL - C++/Java, auto retries, sync/async, batching (aggregate records, collect and write to multiple shards), no compression, must be read with KCP helper lib. 
+    * batching - aggregate into one record < 1mb, collection with PutRecords.
+    * influence efficiency with delay with RecordMaxBufferedTime (default 100ms)
+    * Larger values of RecordMaxBufferedTime results in higher packing
+efficiencies and better performance
+    * **Applications that cannot tolerate this additional delay may need to use the AWS SDK directly**
+    * keeps data if offline
   * Kinesis Agent
+    * monitor logs on linux machines and send to kds, java, uses KPL
+    * pre processing data
+    * file rotation, checkpointing, retries
+    * metrics to cloudwatch for monitoring
   * CloudWatch logs, AWS IoT, Kinesis Data Analytics
   * 3rd party: Spark, Log4J, Flume, Kafka connect, NiFi
 
@@ -32,4 +42,12 @@
   * scale (more shards)
   * Ensure partition key is a good one
 
-* 
+* Consumers
+  * SDK
+  * KCL (Kinesis client library)
+  * Kinesis Connector Library (old, deprecated)
+  * 3rd party - spark, log4j appenders, flume, kafka connect
+  * kinesis firehose
+  * Lambda 
+  * Kinesis consumer enhanced fan-out
+
