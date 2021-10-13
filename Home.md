@@ -44,10 +44,16 @@ efficiencies and better performance
 
 * Consumers
   * SDK
-  * KCL (Kinesis client library)
+  * KCL (Kinesis client library) - Java but also go, py, ruby, node, .net
   * Kinesis Connector Library (old, deprecated)
   * 3rd party - spark, log4j appenders, flume, kafka connect
   * kinesis firehose
   * Lambda 
   * Kinesis consumer enhanced fan-out
+
+* Limits
+  * Each shard 2 mb total aggregated throughput 
+  * GetRecords returns up to 10mb of data, then throttled for 5 seconds, or up to 10k records
+  * max 5 GetRecords api calls / shard / second = 200ms latency
+ 
 
