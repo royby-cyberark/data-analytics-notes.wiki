@@ -68,6 +68,26 @@
 * snowball edge - 80TB, up to petabygtes
 * snowmobile < 100PB, up to exabytes, offline
 
+## Amazon Managed Streaming for Apache Kafka (Amazon MSK)
+* multi AZ, up to 3 for HA
+* data on ebs
+* default message size 1mb, up to 10mb
+* AuthN, AuthZ:
+  * Mutual TLS - AuthN, + Kafka ACLs (AuthZ)
+  * SASL/SCRAM (AuthN) + Kafka ACLs (AuthZ) - username/password
+  * IAM Access Control - AuthN, AuthZ
+
+* KDS vs MSK:
+  * 1mb smg limit VS 1mb default up to 10mb
+  * data streams with shards VS Kafaka topics with partitions
+  * shard splitting, merging VS only add partitions to a topic
+  * TLS in flights VS TLS or Plaintext
+  * KMS at rest for both
+  * Security: IAM for all vs the MSK stuff
+
+
+
+
 
 
 
