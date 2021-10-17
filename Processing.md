@@ -1,6 +1,4 @@
-# Processing
-
-## Kinesis Streams
+# Kinesis Streams
 
 * Data retention is 24 hours by default, can go up to 7 days, one year (long term retention)
 * Records:
@@ -34,11 +32,11 @@
   * reduced latency ~70mb
   * default limit of 5 consumers/stream 
 
-## Kinesis Firehose
+# Kinesis Firehose
 * buffer size 1-128mb, time: 60-900sec
 * Producers: SDK, Kinesis agent, KDS, Cloudwatch logs+events, IoT rule actions
 
-## SQS
+# SQS
 * default retention 4d, up to 14d
 * no max queue size
 * < 10ms latency
@@ -47,28 +45,28 @@
 * visibility timeout: min 0, default 30 sec, max 12 hr
 * 10,000s messages/sec
 
-### SQS FIFO
+## SQS FIFO
 * no dups, in order
 * 3000 messages/sec w/ batching, 300/sec without batching
 
 
-### SQS Securty
+## SQS Security
 * supports SSE, with customer key. only body, not metadata
 
-## Direct Connect (DX)
+# Direct Connect (DX)
 * Provides a dedicated private connection from a remote network to your VPC
 * You need to setup a Virtual Private Gateway on your VPC
 * Dedicated connection: 1Gbps and 10 Gbps capacity
 * Hosted Connections: 50Mbps, 500 Mbps, to 10 Gbps
 * Lead times are often longer than 1 month to establish a new connection
 
-## Snow family
+# Snow family
 * If more than week, use snowX to transfer data
 * snowcone - 8TB, up to 24TB
 * snowball edge - 80TB, up to petabygtes
 * snowmobile < 100PB, up to exabytes, offline
 
-## Amazon Managed Streaming for Apache Kafka (Amazon MSK)
+# Amazon Managed Streaming for Apache Kafka (Amazon MSK)
 * multi AZ, up to 3 for HA
 * data on ebs
 * default message size 1mb, up to 10mb
