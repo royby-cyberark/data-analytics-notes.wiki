@@ -58,4 +58,16 @@
 ## Direct Connect (DX)
 * Provides a dedicated private connection from a remote network to your VPC
 * You need to setup a Virtual Private Gateway on your VPC
-* 
+* Dedicated connection: 1Gbps and 10 Gbps capacity
+* Hosted Connections: 50Mbps, 500 Mbps, to 10 Gbps
+* Lead times are often longer than 1 month to establish a new connection
+
+## Snow family
+* If more than week, use snowX to transfer data
+* snowcone - 8TB, up to 24TB
+* snowball edge - 80TB, up to petabygtes
+* snowmobile < 100PB, up to exabytes, offline
+
+
+
+
